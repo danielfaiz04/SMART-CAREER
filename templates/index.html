@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div class="container text-center">
+        <h1 class="hero-title">Find Your Dream Job <br> <span class="gradient-text">Powered by Intelligence</span></h1>
+        <p class="hero-subtitle">Describe your skills, passion, or ideal role in natural language. Our AI will find the
+            perfect match for you.</p>
+
+        <div class="search-box-wrapper">
+            <form action="{{ url_for('search') }}" method="GET" class="search-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" name="q" placeholder="e.g. 'I love python and building web apps backend'"
+                        autocomplete="off" required>
+                    <button type="submit" class="btn-search">AI Search</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="tags-container">
+            <span>Trending:</span>
+            <a href="{{ url_for('search', q='Python Developer') }}" class="pill">Python</a>
+            <a href="{{ url_for('search', q='Data Scientist') }}" class="pill">Data Science</a>
+            <a href="{{ url_for('search', q='Graphic Design') }}" class="pill">Design</a>
+            <a href="{{ url_for('search', q='Marketing Manager') }}" class="pill">Marketing</a>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-robot"></i></div>
+                <h3>AI Matching</h3>
+                <p>We use advanced Natural Language Processing to match your profile with job descriptions.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-bolt"></i></div>
+                <h3>Instant Results</h3>
+                <p>Get ranked results in milliseconds based on relevance, not just keywords.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-handshake"></i></div>
+                <h3>Direct Connect</h3>
+                <p>Contact employers directly via email or WhatsApp without intermediaries.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

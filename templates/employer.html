@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="post-section">
+    <div class="container">
+        <div class="glass-card form-card">
+            <h2 class="text-center">Post a New Opportunity</h2>
+            <p class="text-center mb-4">Let our AI find the perfect candidate for you.</p>
+
+            <form action="{{ url_for('employer') }}" method="POST">
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" name="title" required placeholder="e.g. Senior Marketing Manager">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Company Name</label>
+                        <input type="text" name="company" required placeholder="Your Company">
+                    </div>
+                    <div class="form-group half">
+                        <label>Location</label>
+                        <input type="text" name="location" required placeholder="City or Remote">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Job Description</label>
+                    <textarea name="description" rows="5" required
+                        placeholder="Describe the role, responsibilities, and benefits..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Required Skills (Comma separated)</label>
+                    <input type="text" name="skills" required placeholder="e.g. Python, SQL, Team Leadership">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Contact Email</label>
+                        <input type="email" name="contact_email" required placeholder="hr@company.com">
+                    </div>
+                    <div class="form-group half">
+                        <label>Contact Phone (WhatsApp)</label>
+                        <input type="tel" name="contact_phone" placeholder="+62...">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Post Job Now</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

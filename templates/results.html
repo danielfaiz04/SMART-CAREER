@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="results-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Results for "<span class="highlight">{{ query }}</span>"</h2>
+            <p>Found {{ jobs|length }} smart matches for you</p>
+        </div>
+
+        {% if jobs %}
+        <div class="job-list">
+            {% for job in jobs %}
+            <div class="job-card fade-in" style="animation-delay: {{ loop.index0 * 0.1 }}s">
+                <div class="match-badge">
+                    <i class="fa-solid fa-star"></i> {{ job.match_score }}% Match
+                </div>
+                <div class="job-content">
+                    <h3 class="job-title">{{ job.title }}</h3>
+                    <p class="job-company"><i class="fa-solid fa-building"></i> {{ job.company }} &bull; <i
+                            class="fa-solid fa-location-dot"></i> {{ job.location }}</p>
+                    <p class="job-snippet">{{ job.description[:150] }}...</p>
+                    <div class="job-tags">
+                        {% for skill in job.skills.split(',') %}
+                        <span class="tag">{{ skill.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="job-action">
+                    <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn-view">View Details</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-results">
+            <img src="https://cdni.iconscout.com/illustration/premium/thumb/no-data-found-8867280-7265556.png?f=webp"
+                alt="No results" style="max-width: 300px; opacity: 0.8;">
+            <h3>No AI matches found</h3>
+            <p>Try describing your skills differently or browse general jobs.</p>
+            <a href="{{ url_for('index') }}" class="btn-primary">Try Again</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

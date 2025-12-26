@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="detail-section">
+    <div class="container">
+        <div class="glass-card detail-card">
+            <div class="detail-header">
+                <a href="javascript:history.back()" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back</a>
+                <h1>{{ job.title }}</h1>
+                <div class="meta-row">
+                    <span><i class="fa-solid fa-building"></i> {{ job.company }}</span>
+                    <span><i class="fa-solid fa-location-dot"></i> {{ job.location }}</span>
+                    <span><i class="fa-regular fa-clock"></i> Posted Recently</span>
+                </div>
+            </div>
+
+            <div class="detail-body">
+                <h3>Job Description</h3>
+                <p>{{ job.description }}</p>
+
+                <h3>Required Skills</h3>
+                <div class="tags-container">
+                    {% for skill in job.skills.split(',') %}
+                    <span class="pill">{{ skill.strip() }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="detail-footer">
+                <h3>Interested? Contact Directly</h3>
+                <div class="action-buttons">
+                    <a href="mailto:{{ job.contact_email }}" class="btn-action btn-email">
+                        <i class="fa-solid fa-envelope"></i> Email Employer
+                    </a>
+                    {% if job.contact_phone %}
+                    <a href="https://wa.me/{{ job.contact_phone.replace('+', '').replace(' ', '') }}" target="_blank"
+                        class="btn-action btn-whatsapp">
+                        <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
